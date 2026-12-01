@@ -73,3 +73,17 @@ items.forEach((btn) => {
     });
   });
 });
+
+// Hamburger menu (mobile)
+const burger = document.querySelector(".burger");
+const menu = document.getElementById("menu");
+function setMenu(open) {
+  menu.classList.toggle("open", open);
+  burger.setAttribute("aria-expanded", String(open));
+  burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+burger.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+document.addEventListener("click", (e) => { if (!e.target.closest("nav")) setMenu(false); });
+matchMedia("(min-width:821px)").addEventListener("change", () => setMenu(false));
